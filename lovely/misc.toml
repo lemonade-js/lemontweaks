@@ -35,41 +35,41 @@ match_indent = true
 target = "states/Editor.lua"
 pattern = '''
 if self.beatSnap ~= 0 then
-	local snappedBeat = self:snapBeat(self.editorBeat)
+	local snappedBeat = self:snapBeat(*)
 '''
 position = "after"
 payload = '''
-if mods.lemontweaks.config.misc.editor.musicOnEditorScroll then
-	if self.preloadSoundData and self.preloadSoundData.data then
-		if self.scrollPreviewSource then
-			self.scrollPreviewSource:stop()
-			self.scrollPreviewSource:release()
-			self.scrollPreviewSource = nil
-		end
+	if mods.lemontweaks.config.misc.editor.musicOnEditorScroll then
+		if self.preloadSoundData and self.preloadSoundData.data then
+			if self.scrollPreviewSource then
+				self.scrollPreviewSource:stop()
+				self.scrollPreviewSource:release()
+				self.scrollPreviewSource = nil
+			end
 
-		local bpm = 120
-		local offset = 0
-		local playEventBeat = 0
-		for _, v in ipairs(self.level.events) do
-			if (v.type == "play" or v.type == "setBPM") and v.time <= self.editorBeat then
-				bpm = v.bpm
-				if v.type == "play" then playEventBeat = v.time end
-				if v.offset then offset = v.offset end
+			local bpm = 120
+			local offset = 0
+			local playEventBeat = 0
+			for _, v in ipairs(self.level.events) do
+				if (v.type == "play" or v.type == "setBPM") and v.time <= self.editorBeat then
+					bpm = v.bpm
+					if v.type == "play" then playEventBeat = v.time end
+					if v.offset then offset = v.offset end
+				end
+			end
+
+			local timeInSeconds = (self.editorBeat - playEventBeat) * (60 / bpm) + offset
+
+			if timeInSeconds >= 0 and timeInSeconds < self.preloadSoundData.data:getDuration() then
+				self.scrollPreviewSource = love.audio.newSource(self.preloadSoundData.data)
+				self.scrollPreviewSource:seek(timeInSeconds)
+				self.scrollPreviewSource:setVolume(savedata.options.audio.musicvolume / 10)
+				self.scrollPreviewSource:setPitch(cs.rateMod)
+				self.scrollPreviewSource:play()
+				self.scrollPreviewStopAt = love.timer.getTime() + 0.05
 			end
 		end
-
-		local timeInSeconds = (self.editorBeat - playEventBeat) * (60 / bpm) + offset
-
-		if timeInSeconds >= 0 and timeInSeconds < self.preloadSoundData.data:getDuration() then
-			self.scrollPreviewSource = love.audio.newSource(self.preloadSoundData.data)
-			self.scrollPreviewSource:seek(timeInSeconds)
-			self.scrollPreviewSource:setVolume(savedata.options.audio.musicvolume / 10)
-			self.scrollPreviewSource:setPitch(cs.rateMod)
-			self.scrollPreviewSource:play()
-			self.scrollPreviewStopAt = love.timer.getTime() + 0.05
-		end
 	end
-end
 '''
 match_indent = true
 
@@ -136,7 +136,7 @@ pattern = '''if 	not self.allowPause or			--for special cases like damoclism, wh
 position = "at"
 payload = '''
 if 	not self.allowPause			--for special cases like damoclism, where pausing would break things, prevent pausing
-		then 
+		then
 '''
 match_indent = true
 
@@ -264,7 +264,7 @@ if mods.lemontweaks.config.misc.menus.customwiplevels then
 	end
 
     self.mainMenu:addOption('wipcustoms',function()
-		self:checkTutorials(goToCustomWIPs)	
+		self:checkTutorials(goToCustomWIPs)
 	end, 17, nil, sprites.menu.wipcustoms)
 end
 '''
