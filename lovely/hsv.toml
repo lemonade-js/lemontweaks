@@ -51,7 +51,7 @@ function cs.createHSVtext(text, angle)
     }
 
     table.insert(cs.HSVmarkers, {
-        text = text, 
+        text = text,
         vel = mods.lemontweaks.config.hsv.animation.initVel,
         rot = 0,
         ditherPercent = 1,
@@ -199,7 +199,7 @@ if not self.notPerfect and mods.lemontweaks.config.hsv.hits then cs.createHSVtex
 [[patches]]
 [patches.pattern]
 target = "obj/notes/ExtraTap.lua"
-pattern = '''if savedata.options.audio.hitsounds then'''
+pattern = '''if savedata.options.audio.hitsounds* then'''
 position = "before"
 match_indent = true
 payload = '''
