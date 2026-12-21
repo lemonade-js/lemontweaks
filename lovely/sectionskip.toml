@@ -63,7 +63,7 @@ match_indent = true
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = '''function GameManager:drawExpandedHud()'''
+pattern = '''function GameManager:drawExpandedHud(player)'''
 position = "after"
 payload = '''
 if mods.lemontweaks.config.sectionskip.enabled then

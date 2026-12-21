@@ -79,36 +79,11 @@ end
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = '''function GameManager:drawExpandedHud()'''
+pattern = '''function GameManager:drawExpandedHud(player)'''
 position = "after"
 match_indent = true
 payload = '''
 color(cs.vfx.uiColor)
-
-if mods.lemontweaks.config.hsv.misses then
-    if cs.misses > cs.pMisses then
-        cs.pCombo = cs.combo
-        cs.pMisses = cs.misses
-
-        cs.createHSVtext(mods.lemontweaks.config.hsv.missText, lemontweaks.hsvInfo and lemontweaks.hsvInfo.missAngle)
-    end
-end
-
-if mods.lemontweaks.config.hsv.barelies then
-    if cs.barelies > cs.pBarelies then
-        cs.pBarelies = cs.barelies
-
-        cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and lemontweaks.hsvInfo.missAngle)
-    end
-end
-
-if mods.lemontweaks.config.hsv.hits then
-    if cs.combo > cs.pCombo then
-        cs.pCombo = cs.combo
-
-        cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and lemontweaks.hsvInfo.missAngle)
-    end
-end
 
 -- update markers
 love.graphics.setFont(fonts[mods.lemontweaks.config.hsv.font])
@@ -145,25 +120,14 @@ end
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = '''function GameManager:addToScore(hits,barely,mine,beat)'''
+pattern = '''function GameManager:addToScore(hits,barely,mine,beat, playerId)'''
 position = "after"
 match_indent = true
 payload = '''
 lemontweaks.hsvInfo = lemontweaks.hsvInfo or {}
-if not mine and cs.p then lemontweaks.hsvInfo.hitAngle = cs.p.angle end
 '''
 
-[[patches]]
-[patches.pattern]
-target = "obj/GameManager.lua"
-pattern = '''function GameManager:handleMiss(hits,mine)'''
-position = "after"
-match_indent = true
-payload = '''
-lemontweaks.hsvInfo = lemontweaks.hsvInfo or {}
-lemontweaks.hsvInfo.missAngle = lemontweaks.hsvInfo.noteAngle or (cs.p and cs.p.angle)
-lemontweaks.hsvInfo.noteAngle = nil
-'''
+# the code that actually creates the text
 
 [[patches]]
 [patches.pattern]
@@ -173,7 +137,120 @@ position = "after"
 match_indent = true
 payload = '''
 lemontweaks.hsvInfo = lemontweaks.hsvInfo or {}
-lemontweaks.hsvInfo.noteAngle = self.angle
+self.notPerfect = true
+if not self.missed then cs.createHSVtext(mods.lemontweaks.config.hsv.missText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+self.missed = self.name ~= 'mine' or self.name ~= 'mineHold'
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Block.lua"
+pattern = '''
+    te.playOne(sounds.barely,"static",'sfx',vol*1.5)
+else
+'''
+position = "after"
+match_indent = true
+payload = '''
+if not self.tap and not self.endTap then
+    local showText = false
+    if self.name == 'bounce' then
+        showText = self.bounces == 0
+    else
+        showText = true
+    end
+    if not self.notPerfect and showText then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Block.lua"
+pattern = '''
+if self.tap and not self.tapManager.missed then
+'''
+position = "after"
+match_indent = true
+payload = '''
+if not self.notPerfect and self.name ~= 'hold' then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Block.lua"
+pattern = '''if barely then'''
+position = "after"
+match_indent = true
+payload = '''
+self.notPerfect = true
+cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle))
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Side.lua"
+pattern = '''self:makeParticles(true)'''
+position = "after"
+match_indent = true
+payload = '''
+if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/ExtraTap.lua"
+pattern = '''if savedata.options.audio.hitsounds then'''
+position = "before"
+match_indent = true
+payload = '''
+if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Hold.lua"
+pattern = '''if not self.endTapManager.missed then'''
+position = "after"
+match_indent = true
+payload = '''
+if self.reachedEnd and not self.missed then
+	if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+    -- prevent "perfect" from showing twice
+    self.notPerfect = true
+end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Hold.lua"
+pattern = '''if barely then'''
+position = "after"
+match_indent = true
+payload = '''
+self.notPerfect = true
+cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle))
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Bounce.lua"
+pattern = '''
+if self.tap and not self.tapManager.missed then
+'''
+position = "after"
+match_indent = true
+payload = '''
+if not self.notPerfect and self.bounces == 0 then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+'''
+
+[[patches]]
+[patches.pattern]
+target = "obj/notes/Bounce.lua"
+pattern = '''rotation = self.rotation,'''
+position = "after"
+match_indent = true
+payload = '''
+notPerfect = self.notPerfect,
 '''
 
 # timing indicator
@@ -181,7 +258,7 @@ lemontweaks.hsvInfo.noteAngle = self.angle
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = '''table.insert(cs.tapTiming,self:beatToMs(beat - cs.cBeat + msOffset))'''
+pattern = '''table.insert(PlayerData.players[t.playerId].score.tapTiming,self:beatToMs(beat - cs.cBeat + msOffset))'''
 position = "after"
 match_indent = true
 payload = '''
@@ -201,15 +278,4 @@ if mods.lemontweaks.config.hsv.taps then
 
     print('meowwwww :33' .. cs.HSVAVGtiming)
 end
-'''
-
-[[patches]]
-[patches.pattern]
-target = "obj/GameManager.lua"
-pattern = "local pressed, released = self:getTapInputs()"
-position = "after"
-match_indent = true
-times = 1
-payload = '''
-if pressed then print('[dbg] tap pressed, queued taps:', #cs.taps, 'mode:', savedata.options.accessibility.taps, 'tooly:', mods.beattools.config.tooly) end
 '''

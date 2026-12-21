@@ -11,7 +11,7 @@ priority = 1
 [patches.pattern]
 match_indent = true
 pattern = '''
-love.graphics.print(loc.get('twitterPlug'),project.res.cx * -1 + 10 + self.x * project.res.cx,6+self.logoY )
+rtf:drawRich(loc.get('twitterPlug'),project.res.cx * -1 + 10 + self.x * project.res.cx,6+self.logoY )
 '''
 payload = '''
 -- lemon: i write shit code that sometimes works :fire:

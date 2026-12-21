@@ -35,29 +35,16 @@ match_indent = true
 
 [[patches]]
 [patches.pattern]
-target = "obj/GameManager.lua"
-pattern = '''
-te.playOne(sounds.mine,"static",'sfx')
-'''
-position = "at"
-payload = '''
--- this doesn't seem to do anything, but i'm leaving it here
-te.playOne(sounds.miss,"static",'sfx')
-'''
-match_indent = true
-
-[[patches]]
-[patches.pattern]
 target = "obj/notes/Block.lua"
 pattern = '''
-te.playOne(sounds.mine,"static",'sfx',math.min(1,cs.noteVolume))
+te.playOne(sounds.mine,"static",'sfx',math.min(1,(cs.noteVolume * cs.mineVolume)))
 '''
 position = "at"
 payload = '''
 if self.name == "mine" or self.name == "mineHold" then
-    te.playOne(sounds.mine,"static",'sfx',math.min(1,cs.noteVolume))
+    te.playOne(sounds.mine,"static",'sfx',math.min(1,(cs.noteVolume * cs.mineVolume)))
 else
-    te.playOne(sounds.miss,"static",'sfx',math.min(1,cs.noteVolume))
+    te.playOne(sounds.miss,"static",'sfx',math.min(1,(cs.noteVolume * cs.mineVolume)))
 end
 '''
 match_indent = true
@@ -140,18 +127,6 @@ match_indent = true
 
 [[patches]]
 [patches.pattern]
-target = "states/Costumes.lua"
-pattern = '''
-te.play(sounds.click, "static", "sfx", 0.5)
-'''
-position = "at"
-payload = '''
-te.play(sounds.hover, "static", "sfx", 0.5)
-'''
-match_indent = true
-
-[[patches]]
-[patches.pattern]
 target = "states/Keybinds.lua"
 pattern = '''
 te.play(sounds.click,"static",'sfx',0.5)
@@ -183,18 +158,6 @@ match_indent = true
 target = "obj/RadialList.lua"
 pattern = '''
 te.play(sounds.hold,"static",'sfx',0.5)
-'''
-position = "at"
-payload = '''
-te.play(sounds.click,"static",'sfx',0.5)
-'''
-match_indent = true
-
-[[patches]]
-[patches.pattern]
-target = "states/Costumes.lua"
-pattern = '''
-te.play(sounds.hold, "static", "sfx", 0.5)
 '''
 position = "at"
 payload = '''
@@ -356,6 +319,9 @@ function MenuMusicManager:play()
 			:setBPM(108)
 			:setLooping(true)
 			:play()
+		for k,v in pairs(self.altTracks) do
+			v.source:play()
+		end
 	end
 end
 '''
@@ -535,7 +501,7 @@ function MenuMusicManager:play()
 	lemontweaks.menuX = not lemontweaks.menuOpen and -(textWidth + 11 + playerIconPadding * 4) or 0
 
 	if savedata.options.audio.playMenuMusic then
-        local audioPath = 'assets/music/menuloop.ogg'
+        local audioPath = 'assets/music/menu/main.ogg'
 		local loop = true
 		local bpm = mods.lemontweaks.config.customsounds.music.menuloopBPM
 		local songOffset = mods.lemontweaks.config.customsounds.music.menuloopOffset

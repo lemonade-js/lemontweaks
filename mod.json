@@ -2,7 +2,7 @@
     "enabled":true,
     "name":"Lemon Tweaks",
     "id":"lemontweaks",
-    "version":"4.1",
+    "version":"4.2",
     "author":"gooberlemonade",
     "description":"Adds many random quality of life features and tweaks :cat2:",
     "config":{
@@ -39,7 +39,7 @@
                 "noGlitchUI": false
             },
             "menus": {
-                "customwiplevels": false,
+                "customwiplevels": true,
                 "nodiscord": false,
                 "forceOffSteamEdit": false
             }

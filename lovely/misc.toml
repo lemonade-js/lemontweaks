@@ -156,20 +156,6 @@ end
 '''
 match_indent = true
 
-[[patches]]
-[patches.pattern]
-target = "states/Game.lua"
-pattern = '''elseif not self.marathonData then'''
-position = "before"
-payload = '''
-elseif EventModeManager.inEventMode and mods.lemontweaks.config.misc.gameMechanics.eventQuit then
-	self.pauseMenu.menu:addOption('quitEvent',function()
-		hasQuitEvent = true
-		self:quitLevel()
-	end, 40)
-'''
-match_indent = true
-
 # static ui
 
 [[patches]]
@@ -287,10 +273,10 @@ match_indent = true
 [[patches]]
 [patches.pattern]
 target = "states/SongSelect.lua"
-pattern = '''if self.currentDirectory == 'Custom Levels/' then'''
+pattern = '''if string.find(self.currentDirectory, 'Custom Levels/') then'''
 position = "at"
 payload = '''
-if self.currentDirectory == 'Custom Levels/' or self.currentDirectory == 'Custom WIP Levels/' then
+if string.find(self.currentDirectory, 'Custom Levels/') or string.find(self.currentDirectory, 'Custom WIP Levels/') then
 '''
 match_indent = true
 
@@ -301,16 +287,6 @@ pattern = '''menuItem.openCustomsFolder = true'''
 position = "after"
 payload = '''
 menuItem.openWIPCustomsFolder = self.currentDirectory == 'Custom WIP Levels/'
-'''
-match_indent = true
-
-[[patches]]
-[patches.pattern]
-target = "states/SongSelect.lua"
-pattern = '''love.system.openURL("file://"..love.filesystem.getSaveDirectory()..'/'..'Custom Levels') -- remember me to come here later'''
-position = "at"
-payload = '''
-love.system.openURL("file://"..love.filesystem.getSaveDirectory()..'/'..'Custom' .. (self.menuItems[self.selection].openWIPCustomsFolder and ' WIP ' or ' ') .. 'Levels') -- remember me to come here later
 '''
 match_indent = true
 

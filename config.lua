@@ -2,9 +2,6 @@ sm = require('preload.sounds')
 te = require('lib.tesound')
 
 if imgui.TreeNode_Str("Custom Player") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Custom Player")
-    imgui.SetWindowFontScale(1)
     imgui.Text("A list of levels played in the custom player")
 
     imgui.NewLine()
@@ -64,18 +61,13 @@ if imgui.TreeNode_Str("Custom Player") then
 end
 
 if imgui.TreeNode_Str("Chart Progress") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Chart Progress")
-    imgui.SetWindowFontScale(1)
     imgui.Text("Adds bars to the extended UI showing level progress")
 
     imgui.NewLine()
     imgui.Separator()
     imgui.NewLine()
 
-    imgui.SetWindowFontScale(2)
     imgui.Text("Bar Positions")
-    imgui.SetWindowFontScale(1)
 
     mod.config.chartprog.topBar = helpers.InputBool("Enable top bar", mod.config.chartprog.topBar)
     mod.config.chartprog.bottomBar = helpers.InputBool("Enable bottom bar", mod.config.chartprog.bottomBar)
@@ -84,9 +76,7 @@ if imgui.TreeNode_Str("Chart Progress") then
     imgui.Separator()
     imgui.NewLine()
 
-    imgui.SetWindowFontScale(2)
     imgui.Text("Progress Visuals")
-    imgui.SetWindowFontScale(1)
 
     mod.config.chartprog.useVFXcolor = helpers.InputBool("Use UI color", mod.config.chartprog.useVFXcolor)
     helpers.imguiHelpMarker("Use the UI color rather than the player colors")
@@ -112,16 +102,7 @@ if imgui.TreeNode_Str("Chart Progress") then
         imgui.BeginDisabled()
     end
 
-    imgui.SetNextItemWidth(120)
-	if imgui.BeginCombo("Progress Type", mod.config.chartprog.progressType) then
-        for i, v in ipairs(types) do
-            local isSelected = (v == mod.config.chartprog.progressType)
-            if imgui.Selectable_Bool(v, isSelected) then
-                mod.config.chartprog.progressType = v
-            end
-        end
-        imgui.EndCombo()
-    end
+    mod.config.chartprog.progressType = helpers.dropdown("Progress Type", mod.config.chartprog.progressType, types, 120)
 
     mod.config.chartprog.alternate = helpers.InputBool("Show " .. alternate[mod.config.chartprog.progressType], mod.config.chartprog.alternate)
 
@@ -143,9 +124,6 @@ if imgui.TreeNode_Str("Chart Progress") then
 end
 
 if imgui.TreeNode_Str("Custom Sounds") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Custom Sounds")
-    imgui.SetWindowFontScale(1)
     imgui.Text("Allows for replacing sound effects and music in game")
 
     imgui.NewLine()
@@ -241,9 +219,7 @@ if imgui.TreeNode_Str("Custom Sounds") then
     imgui.NewLine()
     imgui.NewLine()
 
-    imgui.SetWindowFontScale(2)
     imgui.Text("Music Replacements")
-    imgui.SetWindowFontScale(1)
 
     if imgui.BeginTabBar("mconfig") then
         for i = 1, #customsounds.music, 1 do
@@ -321,9 +297,6 @@ if imgui.TreeNode_Str("Custom Sounds") then
 end
 
 if imgui.TreeNode_Str("Hit Score Visualizer") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Hit Score Visualizer")
-    imgui.SetWindowFontScale(1)
     imgui.Text("Shows visuals when you hit, get a barely, or miss a note\nin the expanded HUD")
 
     imgui.NewLine()
@@ -349,31 +322,13 @@ if imgui.TreeNode_Str("Hit Score Visualizer") then
 
     local fontTypes = { "digitalDisco", "digitalDiscoBold", "main", "jfdot", "jfdot2", "ancient", "terminal", "terminalTall", "terminalTallFixedWidth", "terabyte", "small", "rsUI", "undocrash" }
 
-    imgui.SetNextItemWidth(120)
-	if imgui.BeginCombo("Font", mod.config.hsv.font) then
-        for i, v in ipairs(fontTypes) do
-            local isSelected = (v == mod.config.hsv.font)
-            if imgui.Selectable_Bool(v, isSelected) then
-                mod.config.hsv.font = v
-            end
-        end
-        imgui.EndCombo()
-    end
+    mod.config.hsv.font = helpers.dropdown("Font", mod.config.hsv.font, fontTypes, 120)
 
     helpers.imguiHelpMarker("The font the visualizer uses")
 
     local positionTypes = { "Above Cranky", "Under Combo", "At Object", "Above Cursor" }
 
-    imgui.SetNextItemWidth(120)
-	if imgui.BeginCombo("Position", mod.config.hsv.position) then
-        for i, v in ipairs(positionTypes) do
-            local isSelected = (v == mod.config.hsv.position)
-            if imgui.Selectable_Bool(v, isSelected) then
-                mod.config.hsv.position = v
-            end
-        end
-        imgui.EndCombo()
-    end
+    mod.config.hsv.position = helpers.dropdown("Position", mod.config.hsv.position, positionTypes, 120)
 
     helpers.imguiHelpMarker("Where the visualizer is displayed")
 
@@ -405,16 +360,7 @@ if imgui.TreeNode_Str("Hit Score Visualizer") then
 
     local easings = { "linear", "inSine", "outSine", "inOutSine", "inQuad", "outQuad", "inOutQuad", "inCubic", "outCubic", "inOutCubic", "inQuart", "outQuart", "inOutQuart", "inQuint", "outQuint", "inOutQuint", "inExpo", "outExpo", "inOutExpo", "inCirc", "outCirc", "inOutCirc", "inSquaredCirc", "outSquaredCirc", "inOutSquaredCirc", "inBack", "outBack", "inOutBack", "inElastic", "outElastic", "inOutElastic", "inBounce", "outBounce", "inOutBounce" }
 
-    imgui.SetNextItemWidth(120)
-	if imgui.BeginCombo("Easing", mod.config.hsv.animation.ease) then
-        for i, v in ipairs(easings) do
-            local isSelected = (v == mod.config.hsv.animation.ease)
-            if imgui.Selectable_Bool(v, isSelected) then
-                mod.config.hsv.animation.ease = v
-            end
-        end
-        imgui.EndCombo()
-    end
+    mod.config.hsv.animation.ease = helpers.dropdown("Easing", mod.config.hsv.animation.ease, easings, 120)
 
     imgui.NewLine()
 
@@ -429,9 +375,6 @@ if imgui.TreeNode_Str("Hit Score Visualizer") then
 end
 
 if imgui.TreeNode_Str("Section Skip") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Section Skip")
-    imgui.SetWindowFontScale(1)
     imgui.Text("Allows for skipping empty sections within a level")
 
     imgui.NewLine()
@@ -466,9 +409,6 @@ if imgui.TreeNode_Str("Section Skip") then
 end
 
 if imgui.TreeNode_Str("Miscellaneous") then
-    imgui.SetWindowFontScale(2)
-    imgui.Text("Miscellaneous")
-    imgui.SetWindowFontScale(1)
     imgui.Text("Some random freatures without enough options for its own\ncategory")
 
     imgui.NewLine()
