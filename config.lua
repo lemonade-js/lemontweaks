@@ -305,7 +305,7 @@ if imgui.TreeNode_Str("Hit Score Visualizer") then
 
     mod.config.hsv.misses = helpers.InputBool("Show Misses", mod.config.hsv.misses)
     mod.config.hsv.barelies = helpers.InputBool("Show Barelies", mod.config.hsv.barelies)
-    mod.config.hsv.hits = helpers.InputBool("Show Hits", mod.config.hsv.hits)
+    mod.config.hsv.hits = helpers.InputBool("Show Perfects", mod.config.hsv.hits)
     mod.config.hsv.taps = helpers.InputBool("Show Tap Accuracy", mod.config.hsv.taps)
     helpers.imguiHelpMarker("Shows more detailed text for hits, such as \"early\" and \"late\"")
 

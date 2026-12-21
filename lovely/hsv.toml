@@ -138,7 +138,7 @@ match_indent = true
 payload = '''
 lemontweaks.hsvInfo = lemontweaks.hsvInfo or {}
 self.notPerfect = true
-if not self.missed then cs.createHSVtext(mods.lemontweaks.config.hsv.missText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+if not self.missed and mods.lemontweaks.config.hsv.misses then cs.createHSVtext(mods.lemontweaks.config.hsv.missText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 self.missed = self.name ~= 'mine' or self.name ~= 'mineHold'
 '''
 
@@ -159,7 +159,7 @@ if not self.tap and not self.endTap then
     else
         showText = true
     end
-    if not self.notPerfect and showText then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+    if not self.notPerfect and showText and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 end
 '''
 
@@ -172,7 +172,7 @@ if self.tap and not self.tapManager.missed then
 position = "after"
 match_indent = true
 payload = '''
-if not self.notPerfect and self.name ~= 'hold' then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+if not self.notPerfect and self.name ~= 'hold' and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
@@ -183,7 +183,7 @@ position = "after"
 match_indent = true
 payload = '''
 self.notPerfect = true
-cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle))
+if mods.lemontweaks.config.hsv.barelies then cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
@@ -193,7 +193,7 @@ pattern = '''self:makeParticles(true)'''
 position = "after"
 match_indent = true
 payload = '''
-if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+if not self.notPerfect and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
@@ -203,7 +203,7 @@ pattern = '''if savedata.options.audio.hitsounds then'''
 position = "before"
 match_indent = true
 payload = '''
-if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+if not self.notPerfect and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
@@ -214,7 +214,7 @@ position = "after"
 match_indent = true
 payload = '''
 if self.reachedEnd and not self.missed then
-	if not self.notPerfect then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+	if not self.notPerfect and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
     -- prevent "perfect" from showing twice
     self.notPerfect = true
 end
@@ -228,7 +228,7 @@ position = "after"
 match_indent = true
 payload = '''
 self.notPerfect = true
-cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle))
+if mods.lemontweaks.config.hsv.barelies then cs.createHSVtext(mods.lemontweaks.config.hsv.barelyText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
@@ -240,7 +240,7 @@ if self.tap and not self.tapManager.missed then
 position = "after"
 match_indent = true
 payload = '''
-if not self.notPerfect and self.bounces == 0 then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
+if not self.notPerfect and self.bounces == 0 and mods.lemontweaks.config.hsv.hits then cs.createHSVtext(mods.lemontweaks.config.hsv.hitText, lemontweaks.hsvInfo and (self.drawAngle or self.angle)) end
 '''
 
 [[patches]]
