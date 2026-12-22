@@ -275,7 +275,5 @@ if mods.lemontweaks.config.hsv.taps then
     }):ease(mods.lemontweaks.config.hsv.animation.ease):oncomplete(function()
         if cs.HSVtimings and cs.HSVtimings.markers and #cs.HSVtimings.markers > 0 then table.remove(cs.HSVtimings.markers, 1) end
     end)
-
-    print('meowwwww :33' .. cs.HSVAVGtiming)
 end
 '''
